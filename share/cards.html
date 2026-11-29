@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KHB share card</title>
+  <!-- Source for the link-preview card and the phone icon. Render with share/render.sh. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@500;600&display=block">
+  <style>
+    :root { --bg: #f4e9d9; --ink: #494847; --rust: #a0470a; --orange: #dd6f0b; --amber: #db960e; }
+    html, body { margin: 0; padding: 0; background: var(--bg); }
+    .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
+    .icon { display: none; position: relative; width: 180px; height: 180px; background: var(--bg); }
+    body.is-icon .card { display: none; }
+    body.is-icon .icon { display: block; }
+    svg { position: absolute; left: 0; top: 0; }
+    .logo { position: absolute; left: 64px; top: 52px; height: 38px; }
+    .guide { stroke: rgba(160, 71, 10, .07); stroke-width: 1; }
+    .reg { fill: none; stroke: rgba(160, 71, 10, .35); stroke-width: 1; }
+    .h { font-family: "Archivo Black"; font-size: 80px; letter-spacing: -2.2px; fill: var(--ink); }
+    .stop { fill: var(--orange); }
+    .tag { font-family: "Work Sans"; font-weight: 600; font-size: 14px; letter-spacing: 2.6px; fill: var(--rust); }
+    .tag--soft { fill: rgba(73, 72, 71, .5); font-weight: 500; }
+    .ring { fill: none; stroke: var(--rust); stroke-width: 1; stroke-opacity: .55; }
+    .ring--dash { stroke-dasharray: 2 5; stroke-opacity: .7; }
+    .walk { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+    .src { fill: none; stroke: var(--rust); stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .rb { fill: none; stroke-width: 10; }
+    .rb-rust { stroke: var(--rust); }
+    .rb-orange { stroke: var(--orange); }
+    .rb-amber { stroke: var(--amber); }
+    .node { fill: var(--rust); stroke: var(--bg); stroke-width: 4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg width="1200" height="630" viewBox="0 0 1200 630" aria-hidden="true">
+      <g id="guides"></g>
+      <g id="regs"></g>
+      <text class="tag" x="1064" y="82" text-anchor="end">FREE 30-MINUTE CALL</text>
+      <text class="h" x="60" y="222">Fix the one thing</text>
+      <text class="h" x="60" y="298">slowing your</text>
+      <text class="h" x="60" y="374">business down<tspan class="stop">.</tspan></text>
+      <text class="tag" x="64" y="436">YOU ARE HERE</text>
+      <g id="marks"></g>
+      <g id="walk"></g>
+      <g id="ribbon"></g>
+      <circle class="ring ring--dash" cx="88" cy="468" r="30"/>
+      <circle class="ring" cx="88" cy="468" r="16"/>
+      <circle cx="88" cy="468" r="8" fill="#dd6f0b"/>
+    </svg>
+    <img class="logo" src="../site/assets/img/khb-logo.svg" alt="">
+  </div>
+
+  <div class="icon">
+    <svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+      <rect x="60.2" y="28" width="16.6" height="124" fill="#a0470a"/>
+      <rect x="81.7" y="28" width="16.6" height="124" fill="#dd6f0b"/>
+      <rect x="103.2" y="28" width="16.6" height="124" fill="#db960e"/>
+    </svg>
+  </div>
+
+  <script src="../site/assets/js/walk.js"></script>
+  <script>
+    (function () {
+      if (location.search.indexOf('icon') > -1) { document.body.classList.add('is-icon'); return; }
+      var K = window.KHBWalk, NS = 'http://www.w3.org/2000/svg';
+      function el(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+
+      // The 12-column grid, as on the site.
+      var guides = document.getElementById('guides'), left = 64, right = 1136, gut = 24, col = (right - left - 11 * gut) / 12;
+      for (var c = 0; c < 12; c++) {
+        var x0 = left + c * (col + gut);
+        [x0, x0 + col].forEach(function (x) { el('line', { x1: x + 0.5, y1: 0, x2: x + 0.5, y2: 630, class: 'guide' }, guides); });
+      }
+      // Registration marks in the corners.
+      var regs = document.getElementById('regs');
+      [[26, 26], [1174, 26], [26, 604], [1174, 604]].forEach(function (p) {
+        el('circle', { cx: p[0], cy: p[1], r: 6, class: 'reg' }, regs);
+        el('path', { d: 'M' + (p[0] - 10) + ' ' + p[1] + 'H' + (p[0] + 10) + 'M' + p[0] + ' ' + (p[1] - 10) + 'V' + (p[1] + 10), class: 'reg' }, regs);
+      });
+
+      // The walk: tangled where it starts, straighter as it goes.
+      var u = 12, ox = 88, oy = 468;
+      var w = new K.Walker(1919, 0, 0), B = { i0: -1, i1: 66, j0: -2, j1: 8 };
+      var legs = [[6, 5, 0.95], [13, 1, 0.95], [20, 7, 0.95], [27, 1, 0.92, 'knot'], [34, 7, 0.9], [41, 2, 0.85], [47, 6, 0.7], [53, 4, 0.45], [58, 4, 0.2]];
+      legs.forEach(function (lg) {
+        w.to(lg[0], lg[1], { tau: lg[2], box: B });
+        if (lg[3]) w.feature(lg[3], 1, 2, 7, B);
+      });
+      w.straight(64, 4);
+      el('path', { d: K.latticePath(w.pts, u, ox, oy), class: 'walk' }, document.getElementById('walk'));
+
+      // Detail A: a dashed ring round the knot.
+      var m = w.marks[0], marks = document.getElementById('marks');
+      if (m) {
+        var kx = ox + m.i * u, ky = oy + m.j * u;
+        el('circle', { cx: kx, cy: ky, r: 42, class: 'src' }, marks);
+        var t = el('text', { x: kx, y: ky - 50, class: 'tag', 'text-anchor': 'middle' }, marks);
+        t.textContent = 'A';
+      }
+
+      // The three stripes: out of the straight line, round the corner and up off the card.
+      var ex = ox + 64 * u, ey = oy + 4 * u;
+      var V = K.cleanRoute([[ex, ey], [1110, ey], [1110, -60]]);
+      var ribbon = document.getElementById('ribbon');
+      [['rust', -12], ['orange', 0], ['amber', 12]].forEach(function (s) {
+        el('path', { d: K.ribbonPath(V, 64, s[1]), class: 'rb rb-' + s[0] }, ribbon);
+      });
+      el('circle', { cx: ex, cy: ey, r: 13, class: 'node' }, ribbon);
+    })();
+  </script>
+</body>
+</html>

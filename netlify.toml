@@ -1,0 +1,12 @@
+# KHB website on Netlify: a static site. The only build step fills in the site address.
+[build]
+  publish = "site"
+  # Link previews need the site's full address. Netlify knows it ($URL, the main
+  # address, or the custom domain once there is one), so fill it in on each deploy.
+  command = "sed -i \"s#__SITE_URL__#${URL}#g\" site/index.html"
+
+# Draft for team review: keep search engines out. Remove this block at launch.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
